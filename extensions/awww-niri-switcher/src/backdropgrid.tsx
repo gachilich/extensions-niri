@@ -2,17 +2,17 @@ import { useEffect, useState } from "react";
 import { ActionPanel, Action, Grid, showToast, Toast, Icon, getPreferenceValues } from "@vicinae/api";
 import { getImagesMetadata, getImagesFromPath, Image } from "./utils/image";
 import { WindowManagement as wm } from "@vicinae/api";
-import { omniCommand } from "./utils/hyprland";
+import { omniCommand } from "./utils/niri";
 import { createHash } from "node:crypto";
 import { Metadata } from "@vicinae/api/dist/api/components/metadata";
 import untildify from "untildify";
 import * as _path from "path";
 // test
 
-export default function DisplayGrid() {
+export default function BackdropGrid() {
   const [monitors, setMonitors] = useState<wm.Screen[]>([]);
   const [isWMSupported, setIsWMSupported] = useState<boolean>(true);
-  const path: string = getPreferenceValues().wallpaperPath;
+  const path: string = getPreferenceValues().backdropPath || "";
   const pathExpanded: string = untildify(path);
   const awwwTransition: string = getPreferenceValues().transitionType || "fade";
   const awwwSteps: number = parseInt(getPreferenceValues().transitionSteps) || 90;
@@ -42,12 +42,17 @@ export default function DisplayGrid() {
   };
 
   useEffect(() => {
+    if (!path.trim()) {
+      setIsLoading(false);
+      showToast({ title: "Set Backdrop Path in extension preferences", style: Toast.Style.Failure });
+      return;
+    }
     wm.getScreens().then(setMonitors, (err: unknown) => {
       setIsWMSupported(false);
 
       showToast({
         title: "Could not get monitors, monitor specific features will be disabled",
-        message: err,
+        message: String(err),
         style: Toast.Style.Failure,
       });
     });

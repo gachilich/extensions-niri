@@ -1,11 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
-  "name": "awww-switcher",
-  "title": "AWWW Switcher",
-  "description": "Switch your wallpaper with awww and call a color gen to update color pallets while you are at it",
-  "categories": ["System"],
+  "name": "awww-niri-switcher",
+  "title": "AWWW Niri Switcher",
+  "description": "Wallpaper and backdrop switcher for Niri",
+  "categories": [
+    "System"
+  ],
   "license": "MIT",
-  "platforms": ["Linux"],
+  "platforms": [
+    "Linux"
+  ],
   "author": "sovereign",
   "contributors": [],
   "pastContributors": [],
@@ -24,6 +28,20 @@
       "subtitle": "Let RNG choose your style",
       "description": "Switch wallpapers using awww",
       "mode": "no-view"
+    },
+    {
+      "name": "backdropgrid",
+      "title": "Backdrop Grid",
+      "subtitle": "Niri backdrop",
+      "description": "Choose a backdrop",
+      "mode": "view"
+    },
+    {
+      "name": "backdroprandom",
+      "title": "Random Backdrop",
+      "subtitle": "Niri backdrop",
+      "description": "Choose a random backdrop",
+      "mode": "no-view"
     }
   ],
   "preferences": [
@@ -31,6 +49,13 @@
       "name": "wallpaperPath",
       "title": "Wallpaper Path",
       "description": "The path containing the wallpaper images",
+      "required": true,
+      "type": "textfield"
+    },
+    {
+      "name": "backdropPath",
+      "title": "Backdrop Path",
+      "description": "The path containing Niri backdrop images",
       "required": true,
       "type": "textfield"
     },

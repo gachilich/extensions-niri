@@ -52,7 +52,7 @@ export default async function RandomWallpaper() {
         showToast({
           title:
             "Could not get monitors, monitor specific features will be disabled",
-          message: err,
+          message: String(err),
           style: Toast.Style.Failure,
         });
       },
